@@ -136,6 +136,9 @@ div[data-testid="stPlotlyChart"] { background: var(--panel2) !important; border:
 .js-plotly-plot .gridlayer path { stroke: var(--line) !important; }
 /* cream bars become black ink in light mode */
 .js-plotly-plot path[style*="rgb(245, 243, 239)"] { fill: var(--bar) !important; }
+/* hover tooltip: dark box, light text, in both themes */
+.js-plotly-plot .hoverlayer .hovertext path { fill: #1A1A1A !important; stroke: #E0473A !important; }
+.js-plotly-plot .hoverlayer .hovertext text, .js-plotly-plot .hoverlayer .hovertext tspan { fill: #F5F3EF !important; }
 
 /* ---------- sidebar logo, theme switch and agents ---------- */
 .zf-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.1rem; letter-spacing: 4px; color: var(--ink); line-height: 1; }
@@ -300,6 +303,7 @@ def apply_fonts():
     layout.title.font.size = 22
     layout.hoverlabel.bgcolor = GRAY
     layout.hoverlabel.bordercolor = RED
+    layout.hoverlabel.font.color = CREAM
 
     # 3. page CSS and the poster-style pieces
     st.markdown(STYLE_CSS, unsafe_allow_html=True)
