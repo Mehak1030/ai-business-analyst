@@ -1,0 +1,10 @@
+streamlit>=1.68
+pandas
+numpy
+plotly
+openpyxl
+python-dotenv
+openai
+reportlab
+matplotlib
+pillow
